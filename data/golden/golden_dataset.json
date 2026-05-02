@@ -1,0 +1,78 @@
+[
+  {
+    "question": "What does RAG stand for and what problem does it solve?",
+    "ground_truth": "RAG stands for Retrieval-Augmented Generation. It solves the limitations of LLMs including knowledge cutoff dates, hallucination of incorrect facts, and lack of domain-specific knowledge by grounding responses in retrieved, verifiable documents.",
+    "ground_truth_contexts": [
+      "Retrieval-Augmented Generation (RAG) is a technique that enhances Large Language Models (LLMs) by providing them with relevant external knowledge at inference time. RAG directly addresses all three by grounding the model's responses in retrieved, verifiable documents."
+    ],
+    "metadata": {"source": "intro_to_rag.md", "auto_generated": false}
+  },
+  {
+    "question": "What is the difference between dense retrieval and sparse retrieval?",
+    "ground_truth": "Dense retrieval converts text into high-dimensional vectors using transformer models and finds documents via semantic similarity (cosine distance). Sparse retrieval like BM25 scores documents by exact keyword frequency and rarity. Dense retrieval captures semantic meaning while sparse retrieval excels at exact keyword matching.",
+    "ground_truth_contexts": [
+      "Dense retrieval converts text into high-dimensional vector representations using transformer-based encoder models. Similarity is computed via cosine distance or dot product. It excels at capturing semantic meaning. BM25 is a probabilistic ranking function based on TF-IDF principles. It scores documents by the frequency and rarity of exact query terms. BM25 excels at exact keyword matching."
+    ],
+    "metadata": {"source": "intro_to_rag.md", "auto_generated": false}
+  },
+  {
+    "question": "How does Reciprocal Rank Fusion work?",
+    "ground_truth": "RRF combines ranked lists from multiple retrievers by computing a score for each document as the sum of 1/(k + rank) across all retrievers, where k=60 is a smoothing constant. Documents appearing in multiple ranked lists receive higher combined scores. RRF is parameter-free and consistently outperforms linear combination of scores.",
+    "ground_truth_contexts": [
+      "For each document, its RRF score is computed as: RRF(d) = sum 1/(k + rank_i(d)). Where k=60 is a smoothing constant and rank_i(d) is the rank of document d in retriever i. Documents that appear in multiple ranked lists receive higher scores."
+    ],
+    "metadata": {"source": "intro_to_rag.md", "auto_generated": false}
+  },
+  {
+    "question": "What are the four RAGAS evaluation metrics and what does each measure?",
+    "ground_truth": "RAGAS has four metrics: (1) Faithfulness — whether the answer is grounded in retrieved context without hallucination; (2) Answer Relevancy — whether the answer addresses the question; (3) Context Recall — whether retrieval surfaced all ground-truth relevant passages; (4) Context Precision — whether retrieved passages are actually useful with low noise.",
+    "ground_truth_contexts": [],
+    "metadata": {"source": "golden_dataset.json", "auto_generated": false}
+  },
+  {
+    "question": "What is ChromaDB and what indexing algorithm does it use?",
+    "ground_truth": "ChromaDB is an open-source, embeddable vector database designed for simplicity. It runs in-memory or with local persistence and supports cosine, L2, and IP distance metrics. ChromaDB uses HNSW (Hierarchical Navigable Small World) as its default indexing algorithm.",
+    "ground_truth_contexts": [
+      "ChromaDB is an open-source, embeddable vector database designed for simplicity. It runs in-memory or with local persistence. ChromaDB uses HNSW by default."
+    ],
+    "metadata": {"source": "vector_databases.md", "auto_generated": false}
+  },
+  {
+    "question": "What are the trade-offs between HNSW and IVF indexing algorithms?",
+    "ground_truth": "HNSW (Hierarchical Navigable Small World) offers fast search with high recall and supports incremental updates, but uses high memory and has slower build time. IVF (Inverted File Index) is more memory-efficient using k-means clustering, but requires training on a representative dataset. HNSW is generally preferred when recall and update speed matter more than memory.",
+    "ground_truth_contexts": [
+      "HNSW is the most commonly used ANN algorithm. Pros: Fast search, high recall, incremental updates. Cons: High memory usage, slower build time. IVF clusters vectors using k-means and searches only within the closest clusters. It is more memory-efficient than HNSW but requires training on a representative dataset."
+    ],
+    "metadata": {"source": "vector_databases.md", "auto_generated": false}
+  },
+  {
+    "question": "Why is chunking strategy important in RAG and what is the effect of chunk size?",
+    "ground_truth": "Chunking is critical because chunk size affects retrieval quality significantly. Chunks that are too small lose context and retrieved passages are incomplete. Chunks that are too large contain irrelevant content and introduce noise. Adding overlap (e.g., 64 tokens) between chunks ensures sentences split across boundaries remain retrievable.",
+    "ground_truth_contexts": [
+      "Chunking is a critical but often underestimated step. Too small: Chunks lose context; retrieved passages are incomplete. Too large: Chunks contain irrelevant content; noise is introduced. Adding overlap (e.g., 64 tokens) between adjacent chunks ensures that sentences split across boundaries are still retrievable."
+    ],
+    "metadata": {"source": "intro_to_rag.md", "auto_generated": false}
+  },
+  {
+    "question": "What is metadata filtering in vector databases and give an example?",
+    "ground_truth": "Metadata filtering allows combining vector similarity search with structured attribute filters. For example, you can find the most semantically similar documents that were also uploaded after a specific date or belong to a specific file type. ChromaDB supports this via 'where' clauses in query calls.",
+    "ground_truth_contexts": [
+      "Production RAG systems frequently need to filter by metadata alongside vector similarity. ChromaDB supports where clauses: results = collection.query(query_embeddings=[embedding], n_results=10, where={'file_type': {'$eq': '.pdf'}})"
+    ],
+    "metadata": {"source": "vector_databases.md", "auto_generated": false}
+  },
+  {
+    "question": "What is the ReAct agent framework?",
+    "ground_truth": "ReAct (Reasoning + Acting) is an agent framework where a language model interleaves thought (reasoning about what to do next) with action (calling tools) until it has enough context to give a final answer. Each cycle consists of Thought → Action → Action Input → Observation, and the loop continues until the final_answer tool is called.",
+    "ground_truth_contexts": [],
+    "metadata": {"source": "golden_dataset.json", "auto_generated": false}
+  },
+  {
+    "question": "What scaling techniques should be applied for vector databases with millions of vectors?",
+    "ground_truth": "For large-scale deployments: use approximate ANN algorithms (HNSW or IVF) instead of brute-force; shard the index across multiple machines; cache frequent queries; apply int8 quantisation which reduces memory by 4x with minimal quality loss; and monitor p99 query latency rather than average latency.",
+    "ground_truth_contexts": [
+      "For production deployments beyond a few million vectors: Use approximate ANN (HNSW or IVF) instead of brute-force. Shard the index across multiple machines. Cache frequent queries. Quantise embeddings — int8 quantisation reduces memory by 4x with minimal quality loss. Monitor query latency — p99 latency matters more than average for user-facing applications."
+    ],
+    "metadata": {"source": "vector_databases.md", "auto_generated": false}
+  }
+]
