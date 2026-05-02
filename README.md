@@ -1,6 +1,5 @@
 # 🤖 Agentic RAG — ReAct Agent + Query Rewriting + RAGAS Evaluation
 
-> **Day XX of [60-days-genai](https://github.com/your-username/60-days-genai)**  
 
 
 An **Agentic RAG** system where an LLM agent *decides* when to retrieve, *rewrites* queries for better recall, and *loops* until it has enough context to answer — evaluated end-to-end using RAGAS metrics.
@@ -73,7 +72,7 @@ day-XX-agentic-rag/
 ├── config/
 │   └── settings.py                  # Centralised config
 ├── src/
-│   ├── ingestion/                   # (same as day-XX-hybrid-rag)
+│   ├── ingestion/                  
 │   │   ├── document_loader.py
 │   │   ├── chunker.py
 │   │   └── embedder.py
@@ -108,12 +107,11 @@ day-XX-agentic-rag/
 
 ```bash
 # 1. Clone and navigate
-git clone https://github.com/your-username/60-days-genai.git
-cd 60-days-genai/day-XX-agentic-rag
+git clone you github repo link
 
 # 2. Create virtual environment
 python -m venv venv
-source venv/bin/activate    # Windows: venv\Scripts\activate
+source venv/bin/activate   
 
 # 3. Install dependencies
 pip install -r requirements.txt
